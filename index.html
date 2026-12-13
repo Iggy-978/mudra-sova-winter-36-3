@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#082c24">
+  <meta name="description" content="Projekt Hrast – Ingina akademija · Build 36.2 WINTER">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Ingina akademija · Build 36.2 WINTER</title>
+</head>
+<body>
+  <div id="app">
+    <section id="homeView" class="view active home-real">
+  <div class="winter-hero"><img src="assets/winter/cover-61.jpg" alt="Inga, Mudra sova i Stari Hrast"><div><small>STARI HRAST · BUILD 36.3 WINTER</small><h1>Ingina akademija</h1><p>Tajna petnaest zimskih pergamenata</p><button class="primary" id="enterAcademy61">Uđi u Akademiju</button><button class="secondary" data-home-progress="inga">Pregled napretka</button></div></div><div id="homeIngaDays" hidden></div><nav class="home-nav"><button data-action="home"><img src="assets/winter/oak-61.jpg" alt="">Početna</button><button data-action="academy"><img src="assets/winter/owl-61.jpg" alt=""> Akademija</button><button data-action="rewards"><img src="assets/acorn-3d.png" alt=""> Zlatni žirevi</button><button data-action="settings"><img src="assets/winter/owl-61.jpg" alt="">Postavke glasa</button></nav>
+  <button id="voiceStatus" class="voice-status" data-action="settings">Učitavam glas Mudre sove…</button>
+</section>
+<section id="academyView" class="view">
+      <header class="app-header">
+        <button class="round" data-action="home">←</button>
+        <div>
+          <small id="academyLabel">Akademija</small>
+          <h2 id="academyTitle">Dobro došla</h2>
+        </div>
+        <button class="round" data-action="speak">🔊</button>
+      </header>
+
+      <div class="academy-cover"><img class="academy-full-art" src="assets/winter/HOME7_FINAL_FRAME.png_2336d17d.jpg" alt="Ulazak u Akademiju">
+        <figure class="academy-map363"><img src="assets/mudra-karta-final-reference.png" alt="Mudra mapa Starog Hrasta"></figure>
+        <div class="academy-overlay">
+          <span id="academyBadge">DAN 1</span>
+          <h2 id="missionTitle">Tajna Starog hrasta</h2>
+          <p id="missionText">Prva pustolovina spremna je za tebe.</p>
+          <button class="play-button" data-action="start-day">▶ Pokreni Dan 1</button>
+        </div>
+      </div>
+
+      <div class="progress-card">
+        <div>
+          <small>Napredak profila</small>
+          <strong id="profileProgress">0 / 7 dana</strong>
+        </div>
+        <div id="profileRewards" class="reward-row"></div>
+      </div>
+
+      <div class="day-list" id="dayList"></div>
+    </section>
+
+    
+    <section id="ingaDayView" class="view inga-book-view">
+      <header class="app-header">
+        <button class="round" data-action="academy">←</button>
+        <div><small id="ingaDayLabel">INGA · DAN 8</small><h2 id="ingaDayTitle">Šapat Srebrnog potoka</h2></div>
+        <button class="round" data-action="speak-inga-page">🔊</button>
+      </header>
+      <main class="book-stage">
+        <aside id="strategyReminder" class="strategy-reminder" tabindex="0">
+          <span class="strategy-owl"><img src="assets/winter/owl-61.jpg" alt="Mudra sova"></span><div><b>Podsjetnik Mudre sove</b><small>Pročitaj polako · pronađi podatke · riješi korak po korak · provjeri</small></div>
+        </aside>
+        <div class="book-toolbar">
+          <div class="page-dots" id="ingaPageDots"></div>
+          <div class="book-tools">
+            <button data-action="font-down">A−</button><button data-action="font-up">A+</button>
+            <button data-action="speak-inga-page">Poslušaj</button><button data-action="pause-speech">Pauza</button><button data-action="stop-speech">Zaustavi</button>
+          </div>
+        </div>
+        <article id="ingaBookPage" class="book-page">
+          <div id="ingaPageArt" class="book-art"><div class="fireflies" aria-hidden="true"></div><div class="chapter-ribbon" id="ingaChapterRibbon"></div></div>
+          <div class="parchment-panel">
+            <h2 id="ingaPageHeading"></h2>
+            <div id="ingaPageContent" class="reading-text"></div>
+            <div id="ingaInteractiveArea"></div>
+          </div>
+        </article>
+        <div class="book-navigation">
+          <button id="ingaPrev" class="secondary" data-action="inga-prev">← Prethodna</button>
+          <span id="ingaPageCount">1 / 7</span>
+          <button id="ingaNext" class="primary" data-action="inga-next">Sljedeća →</button>
+        </div>
+      </main>
+    </section>
+
+    <section id="ingaTasksView" class="view inga-book-view">
+      <header class="app-header">
+        <button class="round" data-action="inga-story">←</button>
+        <div><small>INGA · RADNA BILJEŽNICA</small><h2 id="workbookTitle">Zadaci</h2></div>
+        <button class="round" data-action="print-inga">🖨️</button>
+      </header>
+      <main class="workbook-shell">
+        <div class="workbook-heading"><img class="workbook-owl" src="assets/winter/owl-61.jpg" alt="Mudra sova"><div><small>PROJEKT HRAST</small><h2 id="workbookDayTitle"></h2></div><div class="acorn-counter"><img src="assets/acorn-3d.png" alt="Zlatni 3D žir"><b id="ingaAcorns">0</b></div></div>
+        <div id="ingaTasksText" class="task-grid"></div>
+        <button id="finishIngaDayButton" class="success wide" data-action="finish-inga-day" type="button">Završila sam današnju pustolovinu</button>
+      </main>
+    </section>
+<section id="nikoDayView" class="view lesson-view">
+      <header class="app-header">
+        <button class="round" data-action="academy">←</button>
+        <div><small id="nikoDayLabel">NIKO · DAN 1</small><h2 id="nikoStepTitle">Pozdravi Mudru sovu</h2></div>
+        <button class="round" data-action="speak-niko">🔊</button>
+      </header>
+      <div class="niko-scene">
+        <div class="fireflies" aria-hidden="true"></div>
+        <div class="owl"><img src="assets/winter/owl-61.jpg" alt="Mudra sova u filmskom 3D stilu"></div>
+        <div id="nikoSpeech" class="speech">Bok, Niko! Dodirni Mudru sovu.</div>
+      </div>
+      <div id="nikoActivity" class="niko-activity"></div>
+      <div class="niko-actions">
+        <button class="secondary" data-action="repeat-niko">🔊 Ponovi</button>
+        <button id="nikoNext" class="primary" data-action="next-niko" disabled>Sljedeće →</button>
+      </div>
+    </section>
+
+    <section id="simpleView" class="view">
+      <header class="app-header">
+        <button class="round" data-action="home">←</button>
+        <div><small>PROJEKT HRAST</small><h2 id="simpleTitle">Uskoro</h2></div>
+      </header>
+      <div class="simple-card">
+        <div id="simpleIcon"></div>
+        <h2 id="simpleHeading">Ovaj dio pripremamo</h2>
+        <div id="treasury61"></div><p id="simpleText">Sadržaj će se dodavati kroz sljedeće verzije aplikacije.</p>
+      </div>
+    </section>
+  </div>
+
+  <div id="voiceModal" class="modal" hidden><div class="modal-card"><button id="closeVoice" class="modal-close">×</button><img src="assets/winter/owl-61.jpg" alt="Mudra sova"><h2>TTS glas Mudre sove</h2><p>Build 35.5 privremeno koristi muški TTS glas. Aplikacija automatski bira hrvatski muški glas kada je dostupan i pamti odabir.</p><select id="voiceSelect"></select><div class="modal-actions"><button id="testVoice" class="secondary">🔊 Poslušaj probu</button><button id="saveVoice" class="primary">Spremi glas</button></div><small id="voiceHelp"></small></div></div>
+
+  <div id="ingaFinalParchment" class="reward-overlay inga-completion-overlay" role="dialog" aria-modal="true" aria-label="Završetak avanture" hidden>
+    <div class="cinematic-stage" aria-hidden="true">
+      <div class="cinema-letterbox cinema-letterbox-top"></div>
+      <div class="cinema-letterbox cinema-letterbox-bottom"></div>
+      <div class="cinema-backdrop">
+        <div class="cinema-moon"></div>
+        <div class="cinema-trees cinema-trees-back"></div>
+        <div class="cinema-trees cinema-trees-front"></div>
+        <div class="cinema-fog cinema-fog-one"></div>
+        <div class="cinema-fog cinema-fog-two"></div>
+        <div class="cinema-light-rays"></div>
+        <div class="cinema-fireflies"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="cinema-branch"></div>
+      <div class="flying-owl" aria-hidden="true">
+        <div class="owl-glow"></div>
+        <div class="owl-character">
+          <img class="owl-body-layer" src="assets/winter/owl-61.jpg" alt="">
+          <div class="owl-head-layer"><img src="assets/winter/owl-61.jpg" alt=""></div>
+          <span class="owl-eyelid owl-eyelid-left"></span>
+          <span class="owl-eyelid owl-eyelid-right"></span>
+          <span class="owl-eye-glint owl-eye-glint-left"></span>
+          <span class="owl-eye-glint owl-eye-glint-right"></span>
+          <span class="owl-brow owl-brow-left"></span>
+          <span class="owl-brow owl-brow-right"></span>
+          <span class="owl-beak-flap"></span>
+          <span class="owl-neck-feathers"></span>
+          <span class="owl-cloak-breathe"></span>
+          <span class="owl-hat-sway"></span>
+          <span class="owl-wand"><i></i></span>
+        </div>
+        <span class="owl-wing wing-left"></span><span class="owl-wing wing-right"></span><span class="carried-scroll"></span>
+      </div>
+      <div class="drop-scroll"><span class="scroll-band"></span></div>
+      <div class="cinema-frame-sequence" aria-hidden="true">
+        <img class="cinema-sequence-image" src="assets/cinematic-ending-frame-01.jpg" alt="">
+      </div>
+      <div class="cinema-ground-glow"></div>
+      <div class="cinema-vignette"></div>
+    </div>
+    <div class="inga-parchment-card" role="document">
+      <div class="parchment-sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="parchment-acorn"><img src="assets/acorn-3d.png" alt="Sjajni zlatni žir"></div>
+      <small class="parchment-kicker">PORUKA MUDRE SOVE</small>
+      <h2>Bravo, Inga!</h2>
+      <p class="completion-summary"></p>
+      <div class="completion-milestone"></div>
+      <div class="dad-message" aria-live="polite"><p>Netko je danas posebno ponosan na tebe...</p><strong>❤️ Voli te tata.</strong><span class="signature-fireflies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+      <button class="primary parchment-continue" type="button">Nastavi sutra</button>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
